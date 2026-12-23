@@ -14,11 +14,25 @@ With Claude Code, the `product-demo` skill (installed by setup) does the whole j
 
 ## Install: one command
 
+**macOS or Linux** (Terminal):
+
 ```bash
-git clone <this repository> && cd product-demo-kit
-./install.sh                     # macOS and Linux
-install.cmd                      # Windows: double-click it, or run it in a terminal
+git clone https://github.com/datar6/product-demo-kit.git
+cd product-demo-kit
+./install.sh
 ```
+
+**Windows** (PowerShell or Command Prompt):
+
+```
+git clone https://github.com/datar6/product-demo-kit.git
+cd product-demo-kit
+install.cmd
+```
+
+Or double-click `install.cmd` in the folder. When it finishes, open a new terminal so the newly installed tools are found.
+
+The repository is private: you need access to it before `git clone` works.
 
 It checks everything the kit needs and installs what is missing, without admin rights. Safe to rerun at any time; present pieces are only checked.
 
