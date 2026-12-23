@@ -32,8 +32,6 @@ install.cmd
 
 Or double-click `install.cmd` in the folder. When it finishes, open a new terminal so the newly installed tools are found.
 
-The repository is private: you need access to it before `git clone` works.
-
 It checks everything the kit needs and installs what is missing, without admin rights. Safe to rerun at any time; present pieces are only checked.
 
 | Checked | Installed when missing |
