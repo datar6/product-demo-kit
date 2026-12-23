@@ -5,17 +5,40 @@ Narrated, human-looking demo videos of product features, made automatically. A s
 Desktop (1920x1080) or mobile (phone screen, touch). Linux, macOS and Windows.
 
 ```bash
-node setup.mjs                                    # once
+./install.sh                                      # once (Windows: double-click install.cmd)
 node demo.mjs flows/<project>/<flow>.mjs          # desktop  -> out/<project>/<flow>.final.mp4
 node demo.mjs flows/<project>/<flow>.mjs --mobile # phone    -> out/<project>/<flow>-mobile.final.mp4
 ```
 
 With Claude Code, the `product-demo` skill (installed by setup) does the whole job: `/product-demo`, `/product-demo checkout --mobile`, `/product-demo sign-in --staging`. It works out which project you're in, writes the flow, starts the app if needed, records, checks the video and hands it over.
 
+## Install: one command
+
+```bash
+git clone <this repository> && cd product-demo-kit
+./install.sh                     # macOS and Linux
+install.cmd                      # Windows: double-click it, or run it in a terminal
+```
+
+It checks everything the kit needs and installs what is missing, without admin rights. Safe to rerun at any time; present pieces are only checked.
+
+| Checked | Installed when missing |
+|---|---|
+| Node.js 20.12+ | Latest Node LTS from nodejs.org, into your user folder (`~/.local/share/product-demo-kit/node`, Windows `%LOCALAPPDATA%\product-demo-kit\node`), added to your PATH |
+| uv | From astral.sh, into `~/.local/bin` |
+| npm packages: Playwright, ffmpeg | `npm install` |
+| Chromium, and that it starts | `npx playwright install chromium`; on Debian/Ubuntu also its system libraries (asks for your password) |
+| Voice environment: Python 3.12, PyTorch, Chatterbox, Whisper | `uv sync` |
+| Voice and Whisper models | Downloaded with a test line, `out/setup-check.wav` |
+| Claude Code skill link | `~/.claude/skills/product-demo` |
+| Reported only: free disk space, GPU (NVIDIA, Apple, or CPU fallback), git, Claude Code | |
+
+Options: `--check` reports without changing anything (exit code 1 if something required is missing), `--no-models`, `--no-skill`, `--force` (redo the test line). Open a new terminal afterwards so newly installed tools are found.
+
 ## Try it in two minutes
 
 ```bash
-node setup.mjs
+./install.sh
 node examples/site/serve.mjs                      # a tiny example app on http://localhost:4321
 node demo.mjs flows/example/sign-in.mjs           # in another terminal
 ```
@@ -33,9 +56,7 @@ node demo.mjs flows/example/sign-in.mjs           # in another terminal
 
 ffmpeg and Chromium come with the kit (npm packages); nothing else to install. On Linux, Chromium may need system libraries: `npx playwright install-deps chromium`.
 
-Install uv: `curl -LsSf https://astral.sh/uv/install.sh | sh` (Linux, macOS) or `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"` (Windows).
-
-`setup.mjs` installs the npm packages and Chromium, creates the voice environment (`voice/.venv`), downloads the voice and Whisper models with a test line (`out/setup-check.wav`), and links the skill into `~/.claude/skills/product-demo`. Options: `--no-models`, `--no-skill`.
+Node.js and uv are installed by `install.sh` / `install.cmd` if missing; you only need git (to clone) and an internet connection.
 
 ## How it works
 
@@ -118,7 +139,8 @@ export async function run(page, h, mark) {
 
 | Path | What it is |
 |---|---|
-| `setup.mjs` | One-time setup, every OS |
+| `install.sh`, `install.ps1`, `install.cmd` | One-command install: Node and uv, then `setup.mjs` |
+| `setup.mjs` | Checks every dependency and installs what is missing (`--check` to only report) |
 | `demo.mjs`, `narrate.mjs`, `record.mjs`, `montage.mjs`, `check.mjs` | The pipeline |
 | `lib/human.mjs` | Human-like cursor, taps, swipes, typing, scrolling |
 | `lib/ffmpeg.mjs`, `lib/python.mjs` | Bundled ffmpeg and the voice environment's Python |
@@ -130,6 +152,7 @@ export async function run(page, h, mark) {
 ## Tested
 
 - Linux with an NVIDIA GPU: the whole pipeline, desktop and mobile.
+- Fresh install on Linux (no Node, no uv, empty home folder): `./install.sh` installed everything, and the clone made a smooth video.
 - CPU-only voice (`DEMO_DEVICE=cpu`): works, slower.
 - macOS and Windows: dependencies resolve for both (Apple Silicon and Windows x64 builds in `uv.lock`) and the code uses each OS's GPU backend, paths and link types, but no run on those systems yet. Please report the first run.
 
@@ -137,7 +160,7 @@ Smoothness relies on GPU rendering in the hidden browser (`--gpu auto`: EGL on L
 
 ## Troubleshooting
 
-- **Voice environment missing:** run `node setup.mjs`.
+- **Something missing or broken:** run `./install.sh --check` (Windows: `install.cmd --check`) to see what, then `./install.sh` to fix it.
 - **A narration line keeps failing the check:** rewrite it in plainer words, or try `--seed 1`, `--seed 2`.
 - **Force the voice device:** `DEMO_DEVICE=cpu|cuda|mps`. **Whisper model:** `WHISPER_MODEL=small.en` (default without an NVIDIA GPU; `large-v3` with one).
 - **Use your own ffmpeg:** `FFMPEG_PATH`, `FFPROBE_PATH`.

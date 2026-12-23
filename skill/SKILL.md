@@ -12,7 +12,7 @@ This skill lives in the product-demo-kit repository: `skill/SKILL.md`, linked in
 
 The browser is headless and recorded from Chrome's own screencast: the user's screen, mouse and keyboard stay free. Nothing is ever added to the project being recorded; flows, settings, credentials and videos stay in KIT.
 
-If `KIT/voice/.venv` or `KIT/node_modules` is missing, run `node setup.mjs` first (one time; downloads about 4 GB of models).
+If `KIT/voice/.venv` or `KIT/node_modules` is missing, or a step fails for a missing tool, run the installer from KIT: `./install.sh` (macOS, Linux) or `install.cmd` (Windows). It checks every dependency, installs what is missing and downloads about 4 GB of models the first time. `--check` only reports.
 
 ## 1. Read the arguments
 
