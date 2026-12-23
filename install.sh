@@ -28,7 +28,9 @@ say "Node.js (20.12 or newer)"
 if node_ok; then echo "found $(node -v)"
 elif [ $check_only = 1 ]; then echo "MISSING: Node.js 20.12+"; exit 1
 else
-  ver=$(curl -fsSL https://nodejs.org/dist/index.json | grep '"lts":"' | head -1 | sed -E 's/^\{"version":"(v[0-9.]+)".*/\1/')
+  index=$(curl -fsSL https://nodejs.org/dist/index.json)   # read it whole: cutting the download short fails under pipefail
+  ver=$(printf '%s\n' "$index" | grep '"lts":"' | head -1 | sed -E 's/^\{"version":"(v[0-9.]+)".*/\1/')
+  [[ $ver == v* ]] || { echo "Could not find the latest Node LTS on nodejs.org"; exit 1; }
   echo "installing Node $ver (latest LTS) into $KIT_HOME/node"
   mkdir -p "$KIT_HOME"; rm -rf "$KIT_HOME/node-$ver-$nos-$narch"
   curl -fsSL "https://nodejs.org/dist/$ver/node-$ver-$nos-$narch.tar.gz" | tar -xz -C "$KIT_HOME"
