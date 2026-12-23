@@ -1,0 +1,11 @@
+{
+  "name": "Example app",
+  "repo": null,
+  "baseURL": "http://localhost:4321",
+  "staging": null,
+  "start": ["node examples/site/serve.mjs"],
+  "startDir": "kit",
+  "ready": ["http://localhost:4321/sign-in"],
+  "accounts": "Any email and password work.",
+  "notes": ["Bundled with the kit for trying it out; start commands run from the kit folder."]
+}
