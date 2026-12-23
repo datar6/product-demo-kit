@@ -15,7 +15,7 @@ import soundfile as sf
 import librosa
 
 # The approved voice. Chosen by ear; change only on purpose.
-VOICE = dict(exaggeration=0.35, cfg_weight=0.2, temperature=0.8)   # built-in voice, slower and calm
+VOICE = dict(exaggeration=0.35, cfg_weight=0.2)   # built-in voice, slower and calm; temperature: Chatterbox default
 PAUSE = 0.45            # seconds between sentences
 TAKES = 3
 

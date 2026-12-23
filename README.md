@@ -64,7 +64,7 @@ Chatterbox TTS's built-in voice ([Resemble AI](https://github.com/resemble-ai/ch
 |---|---|---|
 | Expressiveness | 0.35 | Calmer and slower than the default 0.5 |
 | cfg weight | 0.2 | Slower pacing |
-| Temperature | 0.8 | Natural variation |
+| Temperature | Chatterbox's default (0.8) | Natural variation |
 | Takes per sentence | 3 | Keeps the take whose ending is steadiest: low final notes can come out rough |
 | Pause between sentences | 0.45 s | |
 
